@@ -1,0 +1,236 @@
+/* ==========================================================================
+   QUALITY   (#qualitaet)   —   markup: index.html · section "qualitaet"
+   Rules are listed in the same order as the elements appear on the page,
+   top to bottom. Each element's tablet/desktop adjustments follow right after it.
+   ========================================================================== */
+
+.quality {
+  scroll-margin-top: 7rem;
+  position: relative;
+  z-index: 40;
+  overflow: hidden;
+  background: var(--color-page);
+  border-bottom: 1px solid rgb(255 255 255 / 0.05);
+  border-radius: 0 0 var(--radius-section-bottom) var(--radius-section-bottom);
+  box-shadow: var(--shadow-section);
+  padding-block: 2.5rem 7rem;
+}
+@media (min-width: 48rem) {
+  .quality { padding-bottom: 10rem; }
+}
+@media (min-width: 64rem) {
+  .quality { scroll-margin-top: 8rem; padding-top: 4rem; padding-bottom: 12rem; }
+}
+
+.quality__glow {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 50%;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.quality__glow-wash {
+  position: absolute;
+  pointer-events: none;
+  will-change: transform;
+  transform: translate3d(0, 0, 0);
+}
+.quality__glow-wash {
+  inset: auto 0 0 0;
+  width: 100%; height: 100%;
+  background: linear-gradient(to top in oklab,
+    color-mix(in oklab, var(--emerald-900) 40%, transparent),
+    color-mix(in oklab, var(--teal-900) 20%, transparent),
+    transparent);
+  filter: blur(16px);
+}
+@media (min-width: 48rem) {
+  .quality__glow-wash { filter: blur(64px); }
+}
+
+.quality__glow-blob {
+  position: absolute;
+  pointer-events: none;
+  will-change: transform;
+  transform: translate3d(0, 0, 0);
+}
+.quality__glow-blob {
+  left: 50%; bottom: -100px;
+  translate: -50% 0;
+  width: 80%; height: 350px;
+  border-radius: 9999px;
+  background: linear-gradient(to right in oklab, var(--lime-500), var(--emerald-500), var(--teal-500));
+  filter: blur(40px);
+  opacity: 0.55;
+}
+@media (min-width: 48rem) {
+  .quality__glow-blob { filter: blur(100px); }
+}
+
+.quality__glow-noise {
+  position: absolute; inset: 0;
+  background-image: url("../../assets/textures/noise-128.webp")  /* css/sections → site root */;
+  opacity: 0.1;
+  -webkit-mask-image: linear-gradient(to top, black, transparent);
+          mask-image: linear-gradient(to top, black, transparent);
+}
+
+.quality__title {
+  font-size: 2.25rem;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.05;
+  text-align: center;
+  color: var(--color-white);
+}
+@media (min-width: 48rem) {
+  .quality__title { font-size: 3rem; }
+}
+@media (min-width: 64rem) {
+  .quality__title { font-size: 3.75rem; }
+}
+
+.accent-word.accent-word--from-via {
+  --from: var(--purple-400);
+  --via: var(--pink-400);
+  --to: var(--orange-400);
+}
+
+.quality__lead {
+  margin: 1rem auto 0;
+  font-size: 1rem;
+  line-height: 1.625;
+  text-align: center;
+  color: var(--color-white);
+}
+@media (min-width: 48rem) {
+  .quality__lead  { font-size: 1.125rem; white-space: nowrap; }
+}
+
+.quality__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  margin-top: 2.5rem;
+}
+@media (min-width: 48rem) {
+  .quality__grid { gap: 1.25rem; }
+}
+@media (min-width: 64rem) {
+  .quality__grid { grid-template-columns: 1fr 1fr; align-items: stretch; margin-top: 3rem; }
+}
+
+.quality__photo {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: var(--radius-card);
+  border: 1px solid rgb(255 255 255 / 0.06);
+  box-shadow: var(--shadow-photo);
+}
+.quality__photo img {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+}
+
+.quality__photo-shade {
+  position: absolute; inset: 0;
+  pointer-events: none;
+}
+.quality__photo-shade {
+  background: linear-gradient(to top in oklab,
+    rgb(0 0 0 / 0.5), rgb(0 0 0 / 0), rgb(0 0 0 / 0.1));
+}
+
+.quality__photo-ring {
+  position: absolute; inset: 0;
+  pointer-events: none;
+}
+.quality__photo-ring {
+  border-radius: var(--radius-card);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.06);
+}
+
+.quality__cards {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+@media (min-width: 40rem) {
+  .quality__cards { grid-template-columns: 1fr 1fr; }
+}
+@media (min-width: 48rem) {
+  .quality__cards { gap: 1.25rem; }
+}
+@media (min-width: 64rem) {
+  .quality__cards { height: 100%; grid-template-rows: 2fr 1fr; }
+}
+
+.quality-card {
+  --accent: 255 255 255;
+  position: relative;
+  height: 100%;
+  padding: 1rem;
+  text-align: center;
+  border-radius: var(--radius-card);
+  border: 1px solid rgb(var(--accent) / 0.2);
+  box-shadow:
+    0 0 0 1px rgb(var(--accent) / 0.063),
+    0 18px 40px -16px rgb(var(--accent) / 0.333),
+    inset 0 0 24px -12px rgb(var(--accent) / 0.19);
+  transition: box-shadow 300ms var(--ease-standard);
+}
+@media (min-width: 48rem) {
+  .quality-card { padding: 1.25rem; }
+}
+
+.quality-card--coral   { --accent: 251 119 87; }
+
+.quality-card--purple  { --accent: 168 85 247; }
+
+.quality-card--wide-wrap { height: 100%; }
+@media (min-width: 40rem) {
+  .quality-card--wide-wrap { grid-column: span 2; }
+}
+
+.quality-card--emerald { --accent: 16 185 129; }
+
+/* wide card: icon on the left, text on the right */
+.quality-card--wide {
+  display: flex; align-items: center; gap: 1rem;
+  padding: 0.75rem;
+  text-align: left;
+  width: 100%;
+}
+.quality-card--wide .icon-orb { width: 5rem; height: 5rem; flex: none; }
+.quality-card--wide .quality-card__body { flex: 1; min-width: 0; }
+.quality-card--wide .quality-card__title { margin-top: 0; }
+.quality-card--wide .quality-card__text  { margin-top: 0.25rem; }
+@media (min-width: 48rem) {
+  .quality-card--wide { padding: 1rem; gap: 1.25rem; }
+  .quality-card--wide .icon-orb { width: 6rem; height: 6rem; }
+}
+
+.quality-card__title {
+  margin-top: 0.75rem;
+  font-size: 1.125rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.25;
+  color: var(--color-white);
+}
+@media (min-width: 48rem) {
+  .quality-card__title { font-size: 1.25rem; }
+}
+
+.quality-card__text {
+  margin-top: 0.375rem;
+  font-size: 0.875rem;
+  line-height: 1.375;
+  white-space: pre-line;
+  color: var(--color-white);
+}
